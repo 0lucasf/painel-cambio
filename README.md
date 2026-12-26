@@ -121,7 +121,5 @@ sem chave, e o navegador chama direto. O único dado guardado é o cache da
 
 ## Licença e autoria
 
-Projeto de portfólio de Lucas França. Este repositório ainda não tem um
-arquivo de licença definido; sem licença, o padrão do GitHub é que todos
-os direitos ficam reservados ao autor — ou seja, dá para ler e estudar o
-código, mas não reutilizar em outro projeto sem permissão.
+Projeto de portfólio de Lucas França, licenciado sob a licença MIT —
+veja [LICENSE](LICENSE).
