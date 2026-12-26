@@ -1,0 +1,10 @@
+{
+  "name": "painel-cambio",
+  "version": "1.0.0",
+  "description": "Painel de câmbio com cotações da AwesomeAPI, conversor e gráfico de 30 dias em HTML, CSS e JavaScript puro.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"testes/*.test.js\""
+  }
+}

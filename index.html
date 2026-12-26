@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de câmbio</title>
+  <meta name="description" content="Cotações de dólar, euro, libra e bitcoin em reais, com conversor e gráfico dos últimos 30 dias.">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <div>
+        <h1>Painel de câmbio</h1>
+        <p class="subtitulo">Dólar, euro, libra e bitcoin em reais, pela AwesomeAPI.</p>
+      </div>
+      <button type="button" id="atualizar">Atualizar cotações</button>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite">Carregando cotações…</p>
+
+    <div id="erro" class="erro" hidden>
+      <p id="erro-texto"></p>
+      <button type="button" id="tentar-de-novo">Tentar de novo</button>
+    </div>
+
+    <section aria-labelledby="titulo-cotacoes">
+      <h2 id="titulo-cotacoes">Cotações de agora</h2>
+      <div id="cartoes" class="cartoes"></div>
+      <p id="vazio" class="vazio" hidden>Nenhuma cotação para mostrar ainda.</p>
+    </section>
+
+    <section aria-labelledby="titulo-conversor">
+      <h2 id="titulo-conversor">Conversor</h2>
+      <div class="conversor">
+        <div class="campo">
+          <label for="valor">Valor</label>
+          <input id="valor" type="text" inputmode="decimal" autocomplete="off"
+                 placeholder="Ex.: 1.000,00" aria-describedby="conversao-resultado">
+        </div>
+        <div class="campo">
+          <label for="moeda">Moeda</label>
+          <select id="moeda">
+            <option value="USD">Dólar americano (USD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="GBP">Libra esterlina (GBP)</option>
+            <option value="BTC">Bitcoin (BTC)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="direcao">Sentido</label>
+          <select id="direcao">
+            <option value="paraMoeda">De reais para a moeda</option>
+            <option value="paraReal">Da moeda para reais</option>
+          </select>
+        </div>
+      </div>
+      <p id="conversao-resultado" class="resultado" aria-live="polite">
+        Digite um valor para converter usando a cotação de compra.
+      </p>
+    </section>
+
+    <section aria-labelledby="titulo-grafico">
+      <h2 id="titulo-grafico">Últimos 30 dias</h2>
+      <p id="grafico-resumo" class="grafico-resumo"></p>
+      <div id="grafico" class="grafico"></div>
+      <p class="grafico-legenda">
+        <span id="grafico-inicio"></span>
+        <span id="grafico-fim"></span>
+      </p>
+    </section>
+
+    <footer class="rodape">
+      <p>
+        Cotações da <a href="https://docs.awesomeapi.com.br/api-de-moedas">AwesomeAPI</a>,
+        que podem atrasar em relação ao mercado. Isto é só um painel de consulta,
+        não é recomendação de compra ou venda.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+:root {
+  --fundo: #f4f6f8;
+  --cartao: #ffffff;
+  --texto: #16202a;
+  --texto-suave: #46586a;
+  --borda: #c9d4df;
+  --destaque: #0b5cad;
+  --alta: #0d6e3f;
+  --baixa: #b3261e;
+  --erro-fundo: #fdecea;
+  --erro-borda: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.pagina {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+h2 {
+  margin: 32px 0 12px;
+  font-size: 1.25rem;
+}
+
+.subtitulo {
+  margin: 4px 0 0;
+  color: var(--texto-suave);
+}
+
+button {
+  font: inherit;
+  padding: 9px 16px;
+  border: 1px solid var(--destaque);
+  border-radius: 8px;
+  background: var(--destaque);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--texto-suave);
+}
+
+.erro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--erro-borda);
+  border-radius: 8px;
+  background: var(--erro-fundo);
+}
+
+.erro p {
+  margin: 0;
+  flex: 1 1 240px;
+}
+
+.erro[hidden] {
+  display: none;
+}
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cartao h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cartao .codigo {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.cartao .preco {
+  margin: 8px 0 2px;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.variacao {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.variacao.alta {
+  color: var(--alta);
+}
+
+.variacao.baixa {
+  color: var(--baixa);
+}
+
+.variacao.neutra {
+  color: var(--texto-suave);
+}
+
+.cartao dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  font-size: 0.92rem;
+}
+
+.cartao dt {
+  color: var(--texto-suave);
+}
+
+.cartao dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.vazio {
+  color: var(--texto-suave);
+}
+
+.conversor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  font: inherit;
+  padding: 9px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--cartao);
+  color: var(--texto);
+}
+
+.resultado {
+  font-size: 1.15rem;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
+.resultado.invalido {
+  color: var(--baixa);
+  font-weight: 400;
+}
+
+.grafico-resumo {
+  color: var(--texto-suave);
+  margin: 0 0 8px;
+  min-height: 1.5em;
+}
+
+.grafico {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grafico .linha {
+  fill: none;
+  stroke: var(--destaque);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.grafico .ponto {
+  fill: var(--destaque);
+}
+
+.grafico .rotulo {
+  fill: var(--texto-suave);
+  font-size: 13px;
+}
+
+.grafico-legenda {
+  display: flex;
+  justify-content: space-between;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  margin: 6px 2px 0;
+}
+
+.rodape {
+  margin-top: 40px;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.rodape a {
+  color: var(--destaque);
+}
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: 1.55rem;
+  }
+
+  .topo button {
+    width: 100%;
+  }
+
+  .cartao .preco {
+    font-size: 1.4rem;
+  }
+}
