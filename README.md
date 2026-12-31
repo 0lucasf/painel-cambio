@@ -58,7 +58,7 @@ Com Node 20 ou mais novo (desenvolvido e testado no Node v24.22.1):
 npm test
 ```
 
-São 18 testes. A suíte (`testes/cambio.test.js`, com `node:test`), também
+São 19 testes. A suíte (`testes/cambio.test.js`, com `node:test`), também
 rodada no CI do GitHub Actions a cada push, cobre a lógica pura de
 `js/cambio.js`: parse da resposta da API com fixtures no formato real,
 descarte de moeda com dado inválido, conversão nos dois sentidos, entrada
