@@ -89,13 +89,16 @@ export function parseHistorico(json) {
 }
 
 // Valor digitado pela pessoa: aceita "1.234,56", "1234,56", "1234.56" e
-// " 10 ". Vazio, texto, negativo ou mais de um separador decimal -> null.
+// " 10 ". Vazio, texto, negativo, mais de um separador decimal ou
+// agrupamento de milhar inválido ("1.2.3,45") -> null.
 export function parseValorEntrada(texto) {
   if (typeof texto !== 'string') return null;
   let limpo = texto.trim().replace(/\s/g, '');
   if (limpo === '') return null;
   if (limpo.includes(',')) {
-    // Vírgula é o decimal; ponto, se houver, é separador de milhar.
+    // Vírgula é o decimal; ponto, se houver, é separador de milhar e só
+    // vale em grupos de três dígitos: "1.234.567,89" sim, "1.2.3,45" não.
+    if (!/^(\d+|\d{1,3}(\.\d{3})+),\d+$/.test(limpo)) return null;
     limpo = limpo.replace(/\./g, '').replace(',', '.');
   }
   if (!/^\d+(\.\d+)?$/.test(limpo)) return null;

@@ -150,6 +150,15 @@ test('parseValorEntrada entende o jeito brasileiro de digitar', () => {
   assert.equal(parseValorEntrada('0,001'), 0.001);
 });
 
+test('parseValorEntrada recusa agrupamento de milhar inválido', () => {
+  // Ponto antes da vírgula só vale como milhar em grupos de três dígitos.
+  for (const texto of ['1.2.3,45', '12.34,56', '1.2345,67', '1,234.56', '.234,56', '1234.,56']) {
+    assert.equal(parseValorEntrada(texto), null, texto);
+  }
+  assert.equal(parseValorEntrada('1.234.567,89'), 1234567.89);
+  assert.equal(parseValorEntrada('12.345,67'), 12345.67);
+});
+
 test('parseValorEntrada recusa vazio, texto, negativo e separador repetido', () => {
   for (const texto of ['', '   ', 'abc', '-10', '1,2,3', '1.2.3', 'R$ 10', '1e3']) {
     assert.equal(parseValorEntrada(texto), null, texto);
