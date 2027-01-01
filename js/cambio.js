@@ -25,6 +25,14 @@ function positivo(valor) {
   return n !== null && n > 0 ? n : null;
 }
 
+// Timestamp em segundos dentro de uma faixa plausível (2000 a 2100).
+// Valor absurdo vindo da API/cache viraria "Invalid Date" e quebraria
+// a formatação da tela; aqui ele é descartado como dado inválido.
+export function timestampValido(valor) {
+  const n = positivo(valor);
+  return n !== null && n >= 946684800 && n <= 4102444800 ? n : null;
+}
+
 // Resposta de /json/last/USD-BRL,EUR-BRL,GBP-BRL,BTC-BRL:
 // { USDBRL: { code, high, low, varBid, pctChange, bid, ask, timestamp,
 // create_date }, EURBRL: {...}, ... } com os valores como strings.
@@ -46,7 +54,7 @@ export function parseCotacoes(json) {
     const high = positivo(bruto.high);
     const low = positivo(bruto.low);
     const pctChange = numeroDaApi(bruto.pctChange);
-    const timestamp = positivo(bruto.timestamp);
+    const timestamp = timestampValido(bruto.timestamp);
     if (bid === null || high === null || low === null || pctChange === null || timestamp === null) {
       descartadas.push(moeda.codigo);
       continue;
@@ -80,7 +88,7 @@ export function parseHistorico(json) {
   for (const item of json) {
     if (!item || typeof item !== 'object') continue;
     const bid = positivo(item.bid);
-    const timestamp = positivo(item.timestamp);
+    const timestamp = timestampValido(item.timestamp);
     if (bid === null || timestamp === null) continue;
     serie.push({ bid, timestamp });
   }

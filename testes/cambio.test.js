@@ -260,3 +260,45 @@ test('pontosGrafico com valores iguais desenha linha no meio, sem NaN', () => {
     assert.ok(Number.isFinite(p.x));
   }
 });
+
+// --- Homologação 31/12/2026: timestamp absurdo e cache adulterado ---
+
+test('cotação com timestamp absurdo é descartada, não quebra a tela', () => {
+  const resposta = structuredClone(RESPOSTA_LAST);
+  resposta.USDBRL.timestamp = '999999999999999';
+  const { cotacoes, descartadas } = parseCotacoes(resposta);
+  assert.ok(descartadas.includes('USD'));
+  assert.ok(!cotacoes.some((c) => c.codigo === 'USD'));
+});
+
+test('histórico descarta ponto com timestamp absurdo', () => {
+  const serie = parseHistorico([
+    { bid: '5.64', timestamp: '1798115428' },
+    { bid: '5.65', timestamp: '999999999999999' },
+  ]);
+  assert.equal(serie.length, 1);
+});
+
+test('cache adulterado é normalizado: nome oficial, sem duplicar, sem timestamp absurdo', async () => {
+  globalThis.__PAINEL_CAMBIO_SEM_AUTO_INICIO__ = true;
+  const { validarCache } = await import('../js/app.js');
+  const cache = validarCache({
+    salvoEm: 1798115430000,
+    cotacoes: [
+      // sem nome, ask/varBid lixo: nome vem da lista oficial
+      { codigo: 'USD', bid: 5.64, high: 5.65, low: 5.63, pctChange: 0.1, timestamp: 1798115430, ask: 'lixo', varBid: null },
+      // duplicado: entra uma vez só
+      { codigo: 'USD', bid: 9.99, high: 9.99, low: 9.99, pctChange: 0, timestamp: 1798115430 },
+      // timestamp absurdo: descartado
+      { codigo: 'EUR', bid: 6.04, high: 6.05, low: 6.03, pctChange: 0, timestamp: 999999999999999 },
+      // código desconhecido: descartado
+      { codigo: 'XXX', bid: 1, high: 1, low: 1, pctChange: 0, timestamp: 1798115430 },
+    ],
+  });
+  assert.equal(cache.cotacoes.length, 1);
+  assert.equal(cache.cotacoes[0].nome, 'Dólar americano');
+  assert.equal(cache.cotacoes[0].bid, 5.64);
+  assert.equal(cache.cotacoes[0].ask, null);
+  assert.equal(validarCache({ cotacoes: [{ codigo: 'USD', bid: -1 }] }), null);
+  assert.equal(validarCache(null), null);
+});

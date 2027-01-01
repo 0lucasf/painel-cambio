@@ -1,5 +1,6 @@
 import {
   MOEDAS,
+  timestampValido,
   parseCotacoes,
   parseHistorico,
   parseValorEntrada,
@@ -17,6 +18,50 @@ const urlHistorico = (codigo) =>
 const CHAVE_CACHE = 'painel-cambio:v1';
 const TEMPO_LIMITE_MS = 10000;
 const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Revalida e normaliza o cache salvo: cache adulterado ou de versão
+ * antiga não vira número quebrado na tela. O nome da moeda vem da
+ * lista oficial (não do cache), timestamp absurdo é descartado,
+ * código repetido entra uma vez só e ask/varBid inválidos viram null.
+ * Devolve null se não sobrar nenhuma cotação aproveitável.
+ */
+export function validarCache(cache) {
+  if (!cache || !Array.isArray(cache.cotacoes) || cache.cotacoes.length === 0) {
+    return null;
+  }
+  const vistas = new Set();
+  const validas = [];
+  for (const c of cache.cotacoes) {
+    const moeda = MOEDAS.find((m) => m.codigo === c?.codigo);
+    if (!moeda || vistas.has(moeda.codigo)) continue;
+    if (
+      !Number.isFinite(c.bid) || c.bid <= 0 ||
+      !Number.isFinite(c.high) || c.high <= 0 ||
+      !Number.isFinite(c.low) || c.low <= 0 ||
+      !Number.isFinite(c.pctChange) ||
+      timestampValido(c.timestamp) === null
+    ) continue;
+    vistas.add(moeda.codigo);
+    validas.push({
+      codigo: moeda.codigo,
+      nome: moeda.nome,
+      bid: c.bid,
+      ask: Number.isFinite(c.ask) && c.ask > 0 ? c.ask : null,
+      high: c.high,
+      low: c.low,
+      varBid: Number.isFinite(c.varBid) ? c.varBid : null,
+      pctChange: c.pctChange,
+      timestamp: c.timestamp,
+    });
+  }
+  if (validas.length === 0) return null;
+  const salvoEm = Number(cache.salvoEm);
+  return {
+    cotacoes: validas,
+    salvoEm: Number.isFinite(salvoEm) && salvoEm > 0 ? salvoEm : null,
+  };
+}
 
 // Tudo que vem da API entra na tela com textContent/createElement.
 // Nada de innerHTML com dado de fora.
@@ -60,23 +105,7 @@ export function iniciar(deps = {}) {
     try {
       const bruto = armazenamento?.getItem(CHAVE_CACHE);
       if (!bruto) return null;
-      const cache = JSON.parse(bruto);
-      if (!cache || !Array.isArray(cache.cotacoes) || cache.cotacoes.length === 0) {
-        return null;
-      }
-      // Revalida o que estava salvo: cache adulterado não vira número na tela.
-      const validas = cache.cotacoes.filter(
-        (c) =>
-          c &&
-          MOEDAS.some((m) => m.codigo === c.codigo) &&
-          Number.isFinite(c.bid) && c.bid > 0 &&
-          Number.isFinite(c.high) && c.high > 0 &&
-          Number.isFinite(c.low) && c.low > 0 &&
-          Number.isFinite(c.pctChange) &&
-          Number.isFinite(c.timestamp) && c.timestamp > 0,
-      );
-      if (validas.length === 0) return null;
-      return { cotacoes: validas, salvoEm: Number(cache.salvoEm) || null };
+      return validarCache(JSON.parse(bruto));
     } catch {
       return null;
     }
